@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36602738/README.md)
 # LogicLab: Digital Logic Simulator
 
 A browser-based circuit workbench in **pure HTML, CSS and vanilla JavaScript** (no graph libraries, no build step). Place gates on a fixed grid, wire them, and simulate feedback circuits such as an SR latch with a **double-buffered tick engine** that cannot overflow the stack.
