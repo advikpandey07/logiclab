@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LogicLab - Digital Logic Simulator</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">&#9217;</span> LogicLab</div>
+
+      <div class="group" role="group" aria-label="Simulation controls">
+        <button id="btn-play" class="btn primary" aria-pressed="false">&#9654; Play</button>
+        <button id="btn-step" class="btn" title="Advance exactly one tick (N)">&#9197; Step</button>
+        <button id="btn-reset" class="btn" title="Tick 0, every output back to 0">&#8634; Reset</button>
+        <label class="speed" for="speed">Speed
+          <input id="speed" type="range" min="1" max="60" value="4">
+          <output id="speed-out" for="speed">4 ticks/s</output>
+        </label>
+        <div class="tick-readout" title="Ticks simulated so far">tick <strong id="tick-count">0</strong></div>
+      </div>
+
+      <div class="group right" role="group" aria-label="History and files">
+        <button id="btn-undo" class="btn" title="Undo (Ctrl+Z)">&#8630; Undo</button>
+        <button id="btn-redo" class="btn" title="Redo (Ctrl+Y)">&#8631; Redo</button>
+        <button id="btn-export" class="btn">&#11015; Export JSON</button>
+        <button id="btn-import" class="btn">&#11014; Import JSON</button>
+        <button id="btn-clear" class="btn danger" title="Remove everything (undoable)">Clear</button>
+        <input id="file-input" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <div class="main">
+      <aside class="sidebar">
+        <section>
+          <h2>Components</h2>
+          <p class="note">Click one, then click the board. Or drag it in.</p>
+          <div id="palette" class="palette">
+            <button data-type="INPUT" class="pal pal-source">Toggle</button>
+            <button data-type="CLOCK" class="pal pal-source">Clock</button>
+            <button data-type="AND" class="pal">AND</button>
+            <button data-type="OR" class="pal">OR</button>
+            <button data-type="NOT" class="pal">NOT</button>
+            <button data-type="XOR" class="pal">XOR</button>
+            <button data-type="NAND" class="pal">NAND</button>
+            <button data-type="NOR" class="pal">NOR</button>
+            <button data-type="LED" class="pal pal-sink">LED</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Presets</h2>
+          <div id="presets" class="presets">
+            <button class="btn wide" data-preset="sr-latch" title="Two cross-coupled NOR gates (feedback)">Load SR Latch</button>
+            <button class="btn wide" data-preset="half-adder" title="XOR + AND">Load Half Adder</button>
+            <button class="btn wide" data-preset="oscillator" title="NOT gate wired to itself, plus a clock">Load Oscillator</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>Inspector</h2>
+          <div id="inspector-body" class="inspector"></div>
+        </section>
+
+        <section class="legend">
+          <h2>Signal key</h2>
+          <div class="key"><span class="swatch hi"></span> HIGH (1)</div>
+          <div class="key"><span class="swatch lo"></span> LOW (0)</div>
+          <p class="note">Wire from an output pin (right side) to an input pin (left side). Click a wire to delete it.</p>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <div id="board-scroll" class="board-scroll">
+          <svg id="board" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Circuit workspace"></svg>
+        </div>
+        <section class="timing" aria-label="Timing diagram">
+          <h2>Timing diagram <span class="note">last 64 ticks of every Toggle, Clock and LED</span></h2>
+          <div class="timing-scroll"><canvas id="timing"></canvas></div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="statusbar">
+      <span id="hint"></span>
+      <span id="stat-counts"></span>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="engine.js"></script>
+  <script src="presets.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
