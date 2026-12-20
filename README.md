@@ -2,7 +2,6 @@
 
 A browser-based circuit workbench in **pure HTML, CSS and vanilla JavaScript** (no graph libraries, no build step). Place gates on a fixed grid, wire them, and simulate feedback circuits such as an SR latch with a **double-buffered tick engine** that cannot overflow the stack.
 
-| | |
 
 # SR latch <img width="1400" height="900" alt="01-sr-latch" src="https://github.com/user-attachments/assets/9958c250-8901-437e-ad18-e20cca29ee72" />
 # Oscillator and timing diagram <img width="1400" height="900" alt="03-oscillator-timing" src="https://github.com/user-attachments/assets/9a75762d-f2ed-4cff-a0d0-62bd526a6593" />
